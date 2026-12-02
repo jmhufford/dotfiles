@@ -17,3 +17,8 @@ jq
 ## neovim
 ### install packer
 `git clone --depth 1 https://github.com/wbthomason/packer.nvim ~/.local/share/nvim/site/pack/packer/start/packer.nvim`
+
+Then install the plugins declared in `dot_config/nvim/lua/jh/packer.lua`:
+`nvim --headless -c 'autocmd User PackerComplete quitall' -c 'PackerSync'`
+
+Run the sync again after adding or changing plugin declarations. Installing Packer alone does not install `lsp-zero` or the other plugins it manages.

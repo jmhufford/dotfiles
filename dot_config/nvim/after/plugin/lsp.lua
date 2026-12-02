@@ -1,4 +1,10 @@
-local lsp = require("lsp-zero")
+local ok, lsp = pcall(require, "lsp-zero")
+if not ok then
+  vim.schedule(function()
+    vim.notify("lsp-zero could not load; run :PackerSync to install Neovim plugins", vim.log.levels.WARN)
+  end)
+  return
+end
 
 lsp.preset("recommended")
 
