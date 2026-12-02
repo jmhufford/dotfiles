@@ -11,6 +11,11 @@ start_once() {
 # Hyprland might not be fully ready at login.
 sleep 2
 
+# Start the graphical polkit agent when its user service is installed.
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user start hyprpolkitagent.service >/dev/null 2>&1 || true
+fi
+
 # Decide profile: weekdays 06:00-18:00 = "work", else "personal".
 day="$(date +%u)"   # 1..5=Mon..Fri, 6=Sat, 7=Sun
 hour="$(date +%H)"  # 00..23
