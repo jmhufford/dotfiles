@@ -3,6 +3,8 @@
     "name": "EJ[1:l/XGhDd1rR9yGY/GrIljRKJUgukxbOzIw7ScXM6cZnY=:rghxqrJ6nxW5/Zvi/otS9/Du6/JjQ6NO:t27nVuVQKmnG4D6+6Mh2Q8Fl7Ok97w==]",
     "email": "EJ[1:l/XGhDd1rR9yGY/GrIljRKJUgukxbOzIw7ScXM6cZnY=:X4kyRCA74s6RNHB2yuTEgQUdiiQszSsl:EL3JyW8v4W73jZGfDYKwiMABjcmvG+DKgV+JHQOLuRT9pIY=]",
     "environment": {
-        "GITLAB_TOKEN": "EJ[1:isiCjf7k7+v5WfwpmGNYqb+GIhjidMtHlN2echerX3I=:Bz5bJKo0I1EonhR1sFPTolnbytMH1dR4:Rzsl4nMAgb7b6b1bvu73lPT5S9fr7VuZD/AYvNhA2A3wJFmyPm/bGiIUkc8kBPJuHR+5tjsmUVK4eglz8sM416PPVTlK4GiZ+jein8NM]"
+        "GITLAB_TOKEN": "EJ[1:isiCjf7k7+v5WfwpmGNYqb+GIhjidMtHlN2echerX3I=:Bz5bJKo0I1EonhR1sFPTolnbytMH1dR4:Rzsl4nMAgb7b6b1bvu73lPT5S9fr7VuZD/AYvNhA2A3wJFmyPm/bGiIUkc8kBPJuHR+5tjsmUVK4eglz8sM416PPVTlK4GiZ+jein8NM]",
+        "NANOGPT_SIGNIN_TOKEN": "EJ[1:8et7q/TObqONhhhfOySvyz8pyNZ4Wn8tnQDQlz6nrSM=:7Y8u/UFgPui7ZYpXRgl8vfBaWBURWr0H:pXIoPnjWth8D+CS/0mgg++xmkgILmyo+dSXYPSUUdNxFK6M+hFDxs6HZB8ckQ6KVVttNaZLSvLw=]",
+        "NANOGPT_API_KEY": "EJ[1:8et7q/TObqONhhhfOySvyz8pyNZ4Wn8tnQDQlz6nrSM=:OuGKK1y6P8lOAXJ2UIH0wSfGRgicisQh:SLIrqeFdlwghxQT1unyGhz2ydCrxtVN6cxjEa5bX4ZGImoPsbdKZf8/KeiAwMnqKTdfebyu0zVzMPy+s]"
     }
 }
