@@ -1,0 +1,83 @@
+-- Hyprland 0.57+ configuration. The .conf remains for older versions.
+{{- if eq .chezmoi.hostname "nixos" }}
+hl.monitor({ output = "DP-1", mode = "preferred", position = "0x0", scale = 1 })
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "2560x180", scale = 1 })
+{{- end }}
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+
+hl.config({
+    input = { kb_layout = "us", follow_mouse = 1, touchpad = { tap_to_click = true, natural_scroll = false } },
+    general = { gaps_in = 6, gaps_out = 12, border_size = 2, layout = "dwindle" },
+    decoration = { rounding = 8, blur = { enabled = false } },
+    animations = { enabled = true },
+    dwindle = { preserve_split = true },
+    misc = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0 },
+    ecosystem = { no_update_news = true, no_donation_nag = true },
+})
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("dunst")
+    hl.exec_cmd("nm-applet --indicator")
+    hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/autostart.sh")
+end)
+
+local mod = "SUPER + "
+hl.bind(mod .. "Return", hl.dsp.exec_cmd("alacritty"))
+hl.bind(mod .. "D", hl.dsp.exec_cmd([[sh -c 'PATH="$HOME/bin:$HOME/.local/bin:$PATH" exec rofi -show combi -modi combi -combi-modi drun,run']]))
+hl.bind(mod .. "SHIFT + Q", hl.dsp.window.close())
+hl.bind(mod .. "SHIFT + E", function()
+    hl.dispatch(hl.dsp.exec_cmd([[hyprctl notify 1 6000 'rgb(ffcc00)' 'exit mode: [L] logout  [R] reboot  [S] shutdown  [Esc/Enter] cancel']]))
+    hl.dispatch(hl.dsp.submap("exit"))
+end)
+hl.bind(mod .. "F", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
+hl.bind(mod .. "SHIFT + space", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. "P", hl.dsp.window.pseudo())
+
+hl.define_submap("exit", function()
+    hl.bind("L", hl.dsp.exit())
+    hl.bind("R", hl.dsp.exec_cmd("reboot"))
+    hl.bind("S", hl.dsp.exec_cmd("shutdown now"))
+    hl.bind("Escape", hl.dsp.submap("reset"))
+    hl.bind("Return", hl.dsp.submap("reset"))
+end)
+
+for key, direction in pairs({ H = "left", L = "right", K = "up", J = "down" }) do
+    hl.bind(mod .. key, hl.dsp.focus({ direction = direction }))
+    hl.bind(mod .. "SHIFT + " .. key, hl.dsp.window.move({ direction = direction }))
+end
+for workspace = 1, 10 do
+    local key = workspace % 10
+    hl.bind(mod .. key, hl.dsp.focus({ workspace = workspace }))
+    hl.bind(mod .. "SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace, follow = true }))
+end
+hl.bind(mod .. "SHIFT + comma", hl.dsp.workspace.move({ monitor = "l" }))
+hl.bind(mod .. "SHIFT + period", hl.dsp.workspace.move({ monitor = "r" }))
+hl.bind(mod .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mod .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+for class, workspace in pairs({
+    Navigator = "1", librewolf = "1", ["google-chrome"] = "4", ["Google-chrome"] = "4",
+    ["Chromium-browser"] = "5", steam = "6", Steam = "6", ["steam_app_.*"] = "6",
+    discord = "7", Discord = "7",
+}) do
+    hl.window_rule({ match = { class = "^(" .. class .. ")$" }, workspace = workspace })
+end
+
+-- Voxtype uses these submaps during recording and text output.
+hl.define_submap("voxtype_recording", function()
+    hl.bind("SUPER + V", function()
+        hl.dispatch(hl.dsp.exec_cmd("voxtype record stop"))
+        hl.dispatch(hl.dsp.submap("reset"))
+    end, { release = true })
+    hl.bind("F12", function()
+        hl.dispatch(hl.dsp.exec_cmd("voxtype record cancel"))
+        hl.dispatch(hl.dsp.submap("reset"))
+    end)
+end)
+hl.define_submap("voxtype_suppress", function()
+    for _, key in ipairs({ "SUPER_L", "SUPER_R", "Control_L", "Control_R", "Alt_L", "Alt_R", "Shift_L", "Shift_R" }) do
+        hl.bind(key, hl.dsp.no_op())
+    end
+    hl.bind("F12", hl.dsp.submap("reset"))
+end)

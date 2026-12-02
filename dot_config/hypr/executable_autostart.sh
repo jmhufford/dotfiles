@@ -41,4 +41,5 @@ case "$profile" in
 esac
 
 # Keep focus on primary workspace after startup.
-hyprctl dispatch workspace 1 >/dev/null 2>&1 || true
+hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })' >/dev/null 2>&1 || \
+  hyprctl dispatch workspace 1 >/dev/null 2>&1 || true

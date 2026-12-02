@@ -12,7 +12,7 @@ source = ~/.config/hypr/conf.d/*.conf
 
 $mod = SUPER
 $terminal = alacritty
-$menu = sh -lc '. "$HOME/.sh_env"; rofi -show combi -modi combi -combi-modi drun,run'
+$menu = sh -c 'PATH="$HOME/bin:$HOME/.local/bin:$PATH" exec rofi -show combi -modi combi -combi-modi drun,run'
 
 exec-once = waybar
 exec-once = dunst
