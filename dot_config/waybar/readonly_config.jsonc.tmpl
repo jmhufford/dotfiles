@@ -2,6 +2,7 @@
 {
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
+    "output": "HDMI-A-1",
     "height": 30, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
@@ -22,10 +23,10 @@
         "network",
         "power-profiles-daemon",
         "cpu",
-        "memory",
+        "custom/ram",
         "temperature",
+        "custom/gpu",
         "backlight",
-        "keyboard-state",
         "sway/language",
         "battery",
         "battery#bat2",
@@ -50,15 +51,6 @@
     //         "default": ""
     //     }
     // },
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
-    },
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
     },
@@ -71,7 +63,7 @@
     },
     "mpd": {
         "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
+        "format-disconnected": "",
         "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
         "unknown-tag": "N/A",
         "interval": 5,
@@ -119,16 +111,29 @@
         "format": "{usage}% ",
         "tooltip": false
     },
-    "memory": {
-        "format": "{}% "
+    "custom/ram": {
+        "exec": "$HOME/.config/waybar/ram.sh",
+        "return-type": "json",
+        "interval": 5,
+        "tooltip": false
     },
     "temperature": {
         // "thermal-zone": 2,
+{{- if eq .chezmoi.hostname "nixos" }}
+        "hwmon-path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon1/temp1_input",
+{{- else }}
         // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+{{- end }}
         "critical-threshold": 80,
         // "format-critical": "{temperatureC}°C {icon}",
         "format": "{temperatureC}°C {icon}",
         "format-icons": ["", "", ""]
+    },
+    "custom/gpu": {
+        "exec": "$HOME/.config/waybar/nvidia-gpu.sh",
+        "return-type": "json",
+        "interval": 5,
+        "tooltip": false
     },
     "backlight": {
         // "device": "acpi_video1",
